@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Sign In - Child Welfare Monitoring System</title>
+    <title>Sign In - ChildWatch</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="${pageContext.request.contextPath}/resources/css/bootstrap-icons.css" rel="stylesheet"/>
@@ -19,7 +19,7 @@
                     <i class="bi bi-shield-check" aria-hidden="true"></i>
                     Government of Andhra Pradesh
                 </span>
-                <h1 class="auth-brand-heading">Child Welfare Monitoring System</h1>
+                <h1 class="auth-brand-heading">ChildWatch</h1>
                 <p class="auth-brand-copy">
                     Unified district reporting workspace for tracking child protection cases, field evidence, and administrative locality coverage.
                 </p>
@@ -86,7 +86,7 @@
             </form>
 
             <div class="auth-footer-note">
-                Kakinada District Child Protection Portal &middot; v1.0
+                ChildWatch · Kakinada District &middot; v1.0
             </div>
         </div>
     </section>

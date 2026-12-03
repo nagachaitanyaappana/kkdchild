@@ -8,7 +8,7 @@
 <section class="hero-banner-box">
     <div>
         <h1>Welcome, Admin</h1>
-        <p>Government Child Welfare Monitoring System — monitor complaints, locality reports, and district activity from one workspace.</p>
+        <p>Government ChildWatch — monitor complaints, locality reports, and district activity from one workspace.</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="${pageContext.request.contextPath}/admin/reports" class="btn btn-primary">

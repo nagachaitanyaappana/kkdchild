@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title><c:out value="${pageTitle}"/> - Child Welfare Monitoring System</title>
+    <title><c:out value="${pageTitle}"/> - ChildWatch</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="${pageContext.request.contextPath}/resources/css/bootstrap.min.css" rel="stylesheet"/>
@@ -19,7 +19,7 @@
         <div class="sidebar-brand">
             <div class="sidebar-brand-mark"><i class="bi bi-shield-check"></i></div>
             <div class="sidebar-brand-text">
-                <div class="sidebar-brand-title">CWMS Portal</div>
+                <div class="sidebar-brand-title">ChildWatch</div>
                 <div class="sidebar-brand-sub">Andhra Pradesh</div>
             </div>
         </div>
