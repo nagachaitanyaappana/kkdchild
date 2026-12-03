@@ -394,9 +394,25 @@ public class AdminDashboardController {
         List<Complaint> complaints = complaintRepository.findByUserVillage(village);
         long userCount = userRepository.countByVillage(village);
 
+        String districtName = village.getDistrict();
+        if ((districtName == null || districtName.isBlank()) && village.getMandal() != null) {
+            districtName = village.getMandal().getDistrict();
+        }
+        if (districtName == null || districtName.isBlank()) {
+            districtName = "Kakinada";
+        }
+
+        Locality matchedLocality = localityRepository.findByName(village.getName()).orElse(null);
+        String divisionName = getDivisionNameForVillage(village);
+
         model.addAttribute("village", village);
         model.addAttribute("complaints", complaints);
         model.addAttribute("userCount", userCount);
+        model.addAttribute("districtName", districtName);
+        model.addAttribute("divisionName", divisionName);
+        if (matchedLocality != null && matchedLocality.getDivision() != null) {
+            model.addAttribute("divisionId", matchedLocality.getDivision().getId());
+        }
         if (village.getMandal() != null) {
             model.addAttribute("mandalId", village.getMandal().getId());
         }
@@ -869,6 +885,22 @@ public class AdminDashboardController {
         }
 
         List<Complaint> filteredComplaints = complaintRepository.findAll(spec);
+
+        Map<String, String> localityToDivision = new java.util.HashMap<>();
+        for (Locality loc : localityRepository.findAll()) {
+            if (loc.getName() != null && loc.getDivision() != null && loc.getDivision().getName() != null) {
+                localityToDivision.put(loc.getName().toLowerCase(), loc.getDivision().getName());
+            }
+        }
+        Map<Long, String> villageDivisionMap = new java.util.HashMap<>();
+        for (Village v : villageRepository.findAll()) {
+            String divName = v.getName() != null ? localityToDivision.get(v.getName().toLowerCase()) : null;
+            if (divName == null && v.getMandal() != null) {
+                divName = v.getMandal().getName();
+            }
+            villageDivisionMap.put(v.getId(), divName != null ? divName : "N/A");
+        }
+        model.addAttribute("villageDivisionMap", villageDivisionMap);
 
         switch (type.toUpperCase()) {
             case "TOTAL" -> {

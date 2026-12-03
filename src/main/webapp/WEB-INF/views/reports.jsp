@@ -1,205 +1,211 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Overall Reports</title>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="${pageContext.request.contextPath}/resources/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="${pageContext.request.contextPath}/resources/css/bootstrap-icons.css" rel="stylesheet"/>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/global.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-<div class="page-wrap">
-    <header class="app-header">
-        <div class="header-inner">
-            <div class="header-left"></div>
-            <div class="header-center">
-                <div class="brand-center">
-                    <div class="brand">Admin Dashboard</div>
-                    <div class="subtitle">Overall Reports</div>
-                </div>
-                <ul class="nav-list">
-                    <li><a href="${pageContext.request.contextPath}/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
-                    <li><a href="${pageContext.request.contextPath}/admin/reports" class="active"><i class="bi bi-bar-chart"></i> Reports</a></li>
-                    <li><a href="${pageContext.request.contextPath}/admin/complaints"><i class="bi bi-file-earmark-text"></i> Complaints</a></li>
-                    <li><a href="${pageContext.request.contextPath}/admin/localities"><i class="bi bi-geo-alt"></i> Localities</a></li>
-                </ul>
-            </div>
-            <div class="header-right">
-                <a href="${pageContext.request.contextPath}/login" class="btn btn-outline-light btn-sm">
-                    <i class="bi bi-box-arrow-right"></i> Logout
-                </a>
-            </div>
-        </div>
-    </header>
+<c:set var="pageTitle" value="Overall Reports"/>
+<c:set var="pageSubtitle" value="District Analytics & Insights"/>
+<c:set var="activeNav" value="reports"/>
+<c:set var="includeCharts" value="true"/>
+<%@ include file="fragments/admin-shell-top.jspf" %>
 
-    <div id="main-content" class="page-content container mt-4 mb-5">
-
-        <h1 class="section-title mb-4">Overall Reports</h1>
-
-        <div class="row g-4 mb-4" style="display:flex; flex-wrap:wrap;">
-            <div class="col-6">
-                <a href="${pageContext.request.contextPath}/admin/reports/details?type=TOTAL" class="text-decoration-none d-block">
-                    <div class="stat-card" style="background:#22c55e; color:#fff; border-top:none;">
-                        <div class="stat-icon" style="color:#fff;"><i class="bi bi-file-earmark-text"></i></div>
-                        <div class="stat-value" style="color:#fff;">${totalComplaints}</div>
-                        <div class="stat-label" style="color:#fff;">Total Complaints</div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-6">
-                <a href="${pageContext.request.contextPath}/admin/reports/details?type=PENDING" class="text-decoration-none d-block">
-                    <div class="stat-card" style="background:#dc2626; color:#fff; border-top:none;">
-                        <div class="stat-icon" style="color:#fff;"><i class="bi bi-exclamation-circle-fill"></i></div>
-                        <div class="stat-value" style="color:#fff;">${pendingComplaints}</div>
-                        <div class="stat-label" style="color:#fff;">Pending Complaints</div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="row g-4 mb-4" style="display:flex; flex-wrap:wrap;">
-
-        </div>
-
-        <div class="row g-4 mb-4" style="display:flex; flex-wrap:wrap;">
-
-
-        <h2 class="section-title mb-4">District Analytics</h2>
-
-        <div class="row g-4 mb-4" style="display:flex; flex-wrap:wrap;">
-            <div class="col-md-6">
-                <div class="card form-card h-100">
-                    <div class="card-body">
-                        <h5 class="section-title">Complaint Distribution by Type</h5>
-                        <canvas id="typeChart"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card form-card h-100">
-                    <div class="card-body">
-                        <h5 class="section-title">Complaints by Administrative Division</h5>
-                        <canvas id="divisionChart"></canvas>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card form-card h-100">
-                    <div class="card-body">
-                        <h5 class="section-title">Monthly Complaint Trend</h5>
-                        <canvas id="trendChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row g-4 mb-4" style="display:flex; flex-wrap:wrap;">
-            <div class="col-md-6">
-                <div class="card form-card mb-3">
-                    <div class="card-body">
-                        <h5 class="section-title"><i class="bi bi-trophy"></i> Top 5 Divisions</h5>
-                        <div class="table-responsive">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>Division</th>
-                                        <th>Total Complaints</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <c:forEach var="division" items="${topDivisions}" varStatus="loop">
-                                        <tr>
-                                            <td>${loop.index + 1}. <c:out value="${division.name}"/></td>
-                                            <td><c:out value="${division.count}"/></td>
-                                        </tr>
-                                    </c:forEach>
-                                    <c:if test="${empty topDivisions}">
-                                        <tr>
-                                            <td colspan="2" class="text-center">No data available.</td>
-                                        </tr>
-                                    </c:if>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="card form-card mb-3">
-            <div class="card-body">
-                <h5 class="section-title"><i class="bi bi-bar-chart"></i> Complaints by Type</h5>
-                <div class="table-responsive">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Type</th>
-                                <th>Count</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <c:forEach var="entry" items="${complaintsByType}">
-                                <tr>
-                                    <td><c:out value="${entry.key}"/></td>
-                                    <td><c:out value="${entry.value}"/></td>
-                                </tr>
-                            </c:forEach>
-                            <c:if test="${empty complaintsByType}">
-                                <tr>
-                                    <td colspan="2" class="text-center">No complaints yet.</td>
-                                </tr>
-                            </c:if>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-header-title"><i class="bi bi-bar-chart-line text-primary"></i> Overall Reports</h1>
+        <p class="page-header-sub">Live complaint volume, division comparisons, and monthly reporting trends.</p>
     </div>
-
-    <footer class="app-footer" style="background:var(--accent); color:rgba(255,255,255,0.85); padding:1.2rem 0; text-align:center; font-size:0.85rem;">
-    </footer>
+    <div class="page-header-actions">
+        <a href="${pageContext.request.contextPath}/admin/reports/details?type=TOTAL" class="btn btn-secondary btn-sm">
+            <i class="bi bi-table"></i> Detailed Breakdown
+        </a>
+    </div>
 </div>
 
-    <script>
+<div class="kpi-grid">
+    <a href="${pageContext.request.contextPath}/admin/reports/details?type=TOTAL" class="kpi-box interactive text-decoration-none">
+        <div class="kpi-top">
+            <div>
+                <div class="kpi-label">Total Complaints</div>
+                <div class="kpi-value">${totalComplaints}</div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-file-earmark-text"></i></div>
+        </div>
+        <div class="kpi-footer">
+            <span>View all submitted cases</span>
+            <i class="bi bi-arrow-right"></i>
+        </div>
+    </a>
+
+    <a href="${pageContext.request.contextPath}/admin/reports/details?type=PENDING" class="kpi-box tone-rose interactive text-decoration-none">
+        <div class="kpi-top">
+            <div>
+                <div class="kpi-label">Pending Complaints</div>
+                <div class="kpi-value">${pendingComplaints}</div>
+            </div>
+            <div class="kpi-icon"><i class="bi bi-exclamation-circle"></i></div>
+        </div>
+        <div class="kpi-footer">
+            <span>Inspect pending localities</span>
+            <i class="bi bi-arrow-right"></i>
+        </div>
+    </a>
+</div>
+
+<div class="bento-grid-2">
+    <section class="ui-window">
+        <div class="ui-window-header">
+            <div class="ui-window-title">
+                <span class="ui-window-icon"><i class="bi bi-pie-chart"></i></span>
+                <span>Complaint Distribution by Type</span>
+            </div>
+        </div>
+        <div class="ui-window-body">
+            <div class="chart-box">
+                <canvas id="typeChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="ui-window">
+        <div class="ui-window-header">
+            <div class="ui-window-title">
+                <span class="ui-window-icon slate"><i class="bi bi-bar-chart"></i></span>
+                <span>Complaints by Administrative Division</span>
+            </div>
+        </div>
+        <div class="ui-window-body">
+            <div class="chart-box">
+                <canvas id="divisionChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="ui-window">
+        <div class="ui-window-header">
+            <div class="ui-window-title">
+                <span class="ui-window-icon"><i class="bi bi-graph-up"></i></span>
+                <span>Monthly Complaint Trend</span>
+            </div>
+        </div>
+        <div class="ui-window-body">
+            <div class="chart-box">
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="ui-window">
+        <div class="ui-window-header">
+            <div class="ui-window-title">
+                <span class="ui-window-icon amber"><i class="bi bi-trophy"></i></span>
+                <span>Top 5 Divisions</span>
+            </div>
+        </div>
+        <div class="ui-window-body p-0">
+            <div tabindex="0" role="region" aria-label="Top 5 divisions table" class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Division</th>
+                            <th>Total Complaints</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <c:forEach var="division" items="${topDivisions}" varStatus="loop">
+                            <tr>
+                                <td class="fw-semibold">${loop.index + 1}. <c:out value="${division.name}"/></td>
+                                <td><span class="status-pill pill-primary"><c:out value="${division.count}"/></span></td>
+                            </tr>
+                        </c:forEach>
+                        <c:if test="${empty topDivisions}">
+                            <tr>
+                                <td colspan="2" class="text-center text-muted py-4">No data available.</td>
+                            </tr>
+                        </c:if>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="ui-window">
+    <div class="ui-window-header">
+        <div class="ui-window-title">
+            <span class="ui-window-icon slate"><i class="bi bi-list-columns-reverse"></i></span>
+            <span>Complaints by Type</span>
+        </div>
+    </div>
+    <div class="ui-window-body p-0">
+        <div tabindex="0" role="region" aria-label="Complaints by type table" class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:forEach var="entry" items="${complaintsByType}">
+                        <tr>
+                            <td class="fw-semibold fmt-enum"><c:out value="${entry.key}"/></td>
+                            <td><span class="status-pill pill-neutral"><c:out value="${entry.value}"/></span></td>
+                        </tr>
+                    </c:forEach>
+                    <c:if test="${empty complaintsByType}">
+                        <tr>
+                            <td colspan="2" class="text-center text-muted py-4">No complaints yet.</td>
+                        </tr>
+                    </c:if>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<script>
+    function formatEnumLabel(val) {
+        if (!val || val === 'POCSO') return val;
+        return val.replace(/_/g, ' ').toLowerCase()
+            .replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+            .replace(/\bHiv\b/g, 'HIV');
+    }
+
     const chartColors = {
-        blue: '#2563eb',
-        green: '#22c55e',
-        orange: '#f97316',
-        red: '#dc2626',
-        purple: '#7c3aed',
-        yellow: '#eab308'
+        emerald: '#0d7a6c',
+        amber: '#d97706',
+        indigo: '#4f46e5',
+        rose: '#e11d48',
+        cyan: '#0891b2',
+        violet: '#7c3aed',
+        lime: '#65a30d',
+        slate: '#475569'
     };
 
     const typeLabels = [];
     const typeData = [];
     <c:forEach var="entry" items="${complaintsByType}">
-        typeLabels.push('<c:out value="${entry.key}"/>');
+        typeLabels.push(formatEnumLabel('<c:out value="${entry.key}"/>'));
         typeData.push(${entry.value});
     </c:forEach>
     new Chart(document.getElementById('typeChart'), {
-        type: 'pie',
+        type: 'doughnut',
         data: {
             labels: typeLabels,
             datasets: [{
                 data: typeData,
+                borderWidth: 2,
+                borderColor: '#ffffff',
                 backgroundColor: [
-                    chartColors.blue, chartColors.green, chartColors.orange,
-                    chartColors.red, chartColors.purple, chartColors.yellow,
-                    '#1e40af', '#15803d'
+                    chartColors.emerald, chartColors.amber, chartColors.indigo,
+                    chartColors.rose, chartColors.cyan, chartColors.violet,
+                    chartColors.lime, chartColors.slate
                 ]
             }]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
+            cutout: '58%',
             plugins: {
-                legend: { position: 'bottom' }
+                legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
             }
         }
     });
@@ -217,12 +223,13 @@
             datasets: [{
                 label: 'Complaints',
                 data: divisionData,
-                backgroundColor: chartColors.blue
+                backgroundColor: chartColors.emerald,
+                borderRadius: 6
             }]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
             scales: {
                 y: { beginAtZero: true, ticks: { stepSize: 1 } }
             },
@@ -245,15 +252,17 @@
             datasets: [{
                 label: 'Complaints',
                 data: trendData,
-                borderColor: chartColors.green,
-                backgroundColor: chartColors.green + '20',
+                borderColor: chartColors.emerald,
+                backgroundColor: 'rgba(13, 122, 108, 0.14)',
+                borderWidth: 2.5,
+                pointBackgroundColor: chartColors.emerald,
                 fill: true,
-                tension: 0.3
+                tension: 0.35
             }]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: true,
+            maintainAspectRatio: false,
             scales: {
                 y: { beginAtZero: true, ticks: { stepSize: 1 } }
             },
@@ -262,56 +271,6 @@
             }
         }
     });
-
 </script>
-    <script>
-        function showToast(message, type) {
-            type = type || 'info';
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
 
-            const iconMap = {
-                success: 'bi-check-circle-fill',
-                error: 'bi-exclamation-triangle-fill',
-                warning: 'bi-exclamation-circle-fill',
-                info: 'bi-info-circle-fill'
-            };
-
-            const toast = document.createElement('div');
-            toast.className = 'toast ' + type;
-            toast.innerHTML = '<i class="bi ' + iconMap[type] + '"></i>' +
-                '<div class="toast-content">' + message + '</div>' +
-                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
-
-            container.appendChild(toast);
-
-            setTimeout(function() {
-                toast.classList.add('hiding');
-                setTimeout(function() {
-                    if (toast.parentElement) {
-                        toast.remove();
-                    }
-                }, 300);
-            }, 4000);
-        }
-
-        function setLoading(buttonId, isLoading) {
-            const btn = document.getElementById(buttonId);
-            if (!btn) return;
-            if (isLoading) {
-                btn.classList.add('loading');
-                btn.disabled = true;
-            } else {
-                btn.classList.remove('loading');
-                btn.disabled = false;
-            }
-        }
-    </script>
-    <footer class="app-footer">
-        Child Welfare Monitoring System<br>
-        Government of Andhra Pradesh<br>
-        Version 1.0 &copy; 2026
-    </footer>
-    <div class="toast-container" id="toastContainer"></div>
-</body>
-</html>
+<%@ include file="fragments/shell-bottom.jspf" %>

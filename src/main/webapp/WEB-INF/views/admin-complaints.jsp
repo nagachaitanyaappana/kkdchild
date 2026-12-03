@@ -1,149 +1,96 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Complaints</title>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="${pageContext.request.contextPath}/resources/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="${pageContext.request.contextPath}/resources/css/bootstrap-icons.css" rel="stylesheet"/>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/global.css">
-</head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-<div class="page-wrap">
-    <header class="app-header">
-        <div class="header-inner">
-            <div class="header-left"></div>
-            <div class="header-center">
-                <div class="brand-center">
-                    <div class="brand">Admin Dashboard</div>
-                    <div class="subtitle">Complaints</div>
-                </div>
-                <ul class="nav-list">
-                    <li><a href="${pageContext.request.contextPath}/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
-                    <li><a href="${pageContext.request.contextPath}/admin/reports"><i class="bi bi-bar-chart"></i> Reports</a></li>
-                    <li><a href="${pageContext.request.contextPath}/admin/complaints" class="active"><i class="bi bi-file-earmark-text"></i> Complaints</a></li>
-                    <li><a href="${pageContext.request.contextPath}/admin/localities"><i class="bi bi-geo-alt"></i> Localities</a></li>
-                </ul>
-            </div>
-            <div class="header-right">
-                <form method="post" action="${pageContext.request.contextPath}/api/auth/logout" style="display:inline;">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </header>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
+<c:set var="pageTitle" value="All Complaints"/>
+<c:set var="pageSubtitle" value="District Complaint Registry"/>
+<c:set var="activeNav" value="complaints"/>
+<%@ include file="fragments/admin-shell-top.jspf" %>
 
-    <div id="main-content" class="page-content container mt-4 mb-5">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="section-title"><i class="bi bi-file-earmark-text"></i> All Complaints</h2>
-        </div>
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-header-title"><i class="bi bi-file-earmark-text text-primary"></i> All Complaints</h1>
+        <p class="page-header-sub">Inspect submitted complaints across all localities.</p>
+    </div>
+    <div class="page-header-actions">
+        <a href="${pageContext.request.contextPath}/admin/reports" class="btn btn-secondary btn-sm">
+            <i class="bi bi-bar-chart-line"></i> View Reports
+        </a>
+    </div>
+</div>
 
-        <div class="card form-card">
-            <div class="card-body">
-                <c:choose>
-                    <c:when test="${empty complaints}">
-                        <div class="text-center py-5">
-                            <i class="bi bi-inbox" style="font-size:3rem; color:#ccc;"></i>
-                            <h4 class="mt-3 text-muted">No matching complaints found.</h4>
-                            <p class="text-muted">Try changing your filters.</p>
-                            <a href="${pageContext.request.contextPath}/admin/complaints" class="btn btn-primary">
-                                <i class="bi bi-arrow-counterclockwise"></i> Clear Filters
-                            </a>
-                        </div>
-                    </c:when>
-                    <c:otherwise>
-                        <div class="table-responsive">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Type</th>
-                                        <th>Locality</th>
-                                        <th>Submitted By</th>
-                                        <th>Created Date</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <c:forEach var="complaint" items="${complaints}">
-                                        <tr>
-                                            <td>${complaint.id}</td>
-                                            <td><c:out value="${complaint.type}"/></td>
-                                            <td><c:out value="${complaint.user.village.name}"/></td>
-                                            <td><c:out value="${complaint.user.username}"/></td>
-                                            <td><c:out value="${complaint.createdAt}"/></td>
-                                            <td>
-                                                <a href="${pageContext.request.contextPath}/admin/complaints/${complaint.id}" class="btn btn-sm btn-primary">
-                                                    <i class="bi bi-eye"></i> View Details
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    </c:forEach>
-                                </tbody>
-                            </table>
-                        </div>
-                    </c:otherwise>
-                </c:choose>
-            </div>
+<section class="ui-window">
+    <div class="ui-window-header">
+        <div class="ui-window-title">
+            <span class="ui-window-icon"><i class="bi bi-table"></i></span>
+            <span>Complaints Registry</span>
+            <span class="status-pill pill-neutral">${fn:length(complaints)} records</span>
         </div>
+        <c:if test="${not empty complaints}">
+            <div class="table-search-wrap">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" id="adminComplaintsFilter" class="table-search-input" placeholder="Filter by ID, type, locality..." aria-label="Filter complaints"/>
+            </div>
+        </c:if>
     </div>
 
-    <footer class="app-footer" style="background:var(--accent); color:rgba(255,255,255,0.85); padding:1.2rem 0; text-align:center; font-size:0.85rem;">
-    </footer>
-</div>
-    <script>
-        function showToast(message, type) {
-            type = type || 'info';
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
+    <div class="ui-window-body p-0">
+        <c:choose>
+            <c:when test="${empty complaints}">
+                <div class="empty-state">
+                    <span class="empty-state-icon"><i class="bi bi-inbox"></i></span>
+                    <div class="empty-state-title">No matching complaints found</div>
+                    <div class="empty-state-text">Try changing your filters or check back later.</div>
+                    <a href="${pageContext.request.contextPath}/admin/complaints" class="btn btn-primary btn-sm">
+                        <i class="bi bi-arrow-counterclockwise"></i> Clear Filters
+                    </a>
+                </div>
+            </c:when>
+            <c:otherwise>
+                <div tabindex="0" role="region" aria-label="All complaints table" class="table-wrapper">
+                    <table class="data-table" id="adminComplaintsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Locality</th>
+                                <th>Submitted By</th>
+                                <th>Created Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:forEach var="complaint" items="${complaints}">
+                                <tr>
+                                    <td><span class="status-pill pill-neutral">#${complaint.id}</span></td>
+                                    <td><span class="status-pill pill-primary fmt-enum"><c:out value="${complaint.type}"/></span></td>
+                                    <td class="fw-semibold"><c:out value="${complaint.user.village.name}"/></td>
+                                    <td><c:out value="${complaint.user.username}"/></td>
+                                    <td class="text-muted small fmt-date"><c:out value="${complaint.createdAt}"/></td>
+                                    <td>
+                                        <a href="${pageContext.request.contextPath}/admin/complaints/${complaint.id}" class="btn btn-sm btn-secondary">
+                                            <i class="bi bi-eye"></i> View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </div>
+            </c:otherwise>
+        </c:choose>
+    </div>
+</section>
 
-            const iconMap = {
-                success: 'bi-check-circle-fill',
-                error: 'bi-exclamation-triangle-fill',
-                warning: 'bi-exclamation-circle-fill',
-                info: 'bi-info-circle-fill'
-            };
+<script>
+    const adminFilter = document.getElementById('adminComplaintsFilter');
+    if (adminFilter) {
+        adminFilter.addEventListener('input', function () {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('#adminComplaintsTable tbody tr').forEach(function (row) {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+    }
+</script>
 
-            const toast = document.createElement('div');
-            toast.className = 'toast ' + type;
-            toast.innerHTML = '<i class="bi ' + iconMap[type] + '"></i>' +
-                '<div class="toast-content">' + message + '</div>' +
-                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
-
-            container.appendChild(toast);
-
-            setTimeout(function() {
-                toast.classList.add('hiding');
-                setTimeout(function() {
-                    if (toast.parentElement) {
-                        toast.remove();
-                    }
-                }, 300);
-            }, 4000);
-        }
-
-        function setLoading(buttonId, isLoading) {
-            const btn = document.getElementById(buttonId);
-            if (!btn) return;
-            if (isLoading) {
-                btn.classList.add('loading');
-                btn.disabled = true;
-            } else {
-                btn.classList.remove('loading');
-                btn.disabled = false;
-            }
-        }
-    </script>
-    <footer class="app-footer">
-        Child Welfare Monitoring System<br>
-        Government of Andhra Pradesh<br>
-        Version 1.0 &copy; 2026
-    </footer>
-    <div class="toast-container" id="toastContainer"></div>
-</body>
-</html>
+<%@ include file="fragments/shell-bottom.jspf" %>

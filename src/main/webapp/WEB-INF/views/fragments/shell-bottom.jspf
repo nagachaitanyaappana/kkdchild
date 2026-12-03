@@ -1,0 +1,101 @@
+<%@ page pageEncoding="UTF-8" %>
+        </main>
+
+        <footer class="app-footer">
+            <span><strong>Child Welfare Monitoring System</strong> &middot; Government of Andhra Pradesh</span>
+            <span>Version 1.0 &copy; 2026</span>
+        </footer>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    (function syncSidebarPopover() {
+        const sidebar = document.getElementById('primary-sidebar');
+        if (!sidebar) return;
+
+        if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+            const poly = document.createElement('script');
+            poly.src = 'https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js';
+            document.head.appendChild(poly);
+        }
+
+        const desktopMq = window.matchMedia('(min-width: 840px)');
+        function applyLayout() {
+            if (desktopMq.matches) {
+                if (sidebar.matches(':popover-open')) {
+                    try { sidebar.hidePopover(); } catch (e) {}
+                }
+                sidebar.removeAttribute('popover');
+            } else {
+                sidebar.setAttribute('popover', 'auto');
+            }
+        }
+        applyLayout();
+        desktopMq.addEventListener('change', applyLayout);
+
+        document.querySelectorAll('.fmt-enum').forEach(function (el) {
+            const raw = el.textContent.trim();
+            if (!raw) return;
+            if (raw === 'POCSO') return;
+            el.textContent = raw.replace(/_/g, ' ').toLowerCase()
+                .replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+                .replace(/\bHiv\b/g, 'HIV');
+        });
+
+        document.querySelectorAll('.fmt-date').forEach(function (el) {
+            const raw = el.textContent.trim();
+            if (!raw || raw === 'N/A') return;
+            const parsed = new Date(raw);
+            if (!isNaN(parsed.getTime())) {
+                el.textContent = parsed.toLocaleString(undefined, {
+                    day: '2-digit', month: 'short', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit'
+                });
+            }
+        });
+    })();
+
+    function showToast(message, type) {
+        type = type || 'info';
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+
+        const iconMap = {
+            success: 'bi-check-circle-fill',
+            error: 'bi-exclamation-triangle-fill',
+            warning: 'bi-exclamation-circle-fill',
+            info: 'bi-info-circle-fill'
+        };
+
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + type;
+        toast.innerHTML = '<i class="bi ' + (iconMap[type] || iconMap.info) + '"></i>' +
+            '<div class="toast-content">' + message + '</div>' +
+            '<button type="button" class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+
+        container.appendChild(toast);
+
+        setTimeout(function() {
+            toast.classList.add('hiding');
+            setTimeout(function() {
+                if (toast.parentElement) toast.remove();
+            }, 300);
+        }, 4000);
+    }
+
+    function setLoading(buttonId, isLoading) {
+        const btn = document.getElementById(buttonId);
+        if (!btn) return;
+        if (isLoading) {
+            btn.classList.add('loading');
+            btn.disabled = true;
+        } else {
+            btn.classList.remove('loading');
+            btn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>

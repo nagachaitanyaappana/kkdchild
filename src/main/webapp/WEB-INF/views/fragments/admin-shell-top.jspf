@@ -1,0 +1,107 @@
+<%@ page pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title><c:out value="${pageTitle}"/> - Child Welfare Monitoring System</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="${pageContext.request.contextPath}/resources/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="${pageContext.request.contextPath}/resources/css/bootstrap-icons.css" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/global.css">
+    <c:if test="${includeCharts == 'true'}">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </c:if>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="app-shell">
+    <aside id="primary-sidebar" class="app-sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-mark"><i class="bi bi-shield-check"></i></div>
+            <div class="sidebar-brand-text">
+                <div class="sidebar-brand-title">CWMS Portal</div>
+                <div class="sidebar-brand-sub">Andhra Pradesh</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav-section" aria-label="Primary">
+            <div class="sidebar-section-label">Administration</div>
+            <ul class="sidebar-nav-list">
+                <li>
+                    <a href="${pageContext.request.contextPath}/admin/dashboard"
+                       class="sidebar-nav-link ${activeNav == 'dashboard' ? 'active' : ''}"
+                       <c:if test="${activeNav == 'dashboard'}">aria-current="page"</c:if>>
+                        <i class="bi bi-grid-1x2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="${pageContext.request.contextPath}/admin/reports"
+                       class="sidebar-nav-link ${activeNav == 'reports' ? 'active' : ''}"
+                       <c:if test="${activeNav == 'reports'}">aria-current="page"</c:if>>
+                        <i class="bi bi-bar-chart-line"></i>
+                        <span>Analytics &amp; Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="${pageContext.request.contextPath}/admin/complaints"
+                       class="sidebar-nav-link ${activeNav == 'complaints' ? 'active' : ''}"
+                       <c:if test="${activeNav == 'complaints'}">aria-current="page"</c:if>>
+                        <i class="bi bi-file-earmark-text"></i>
+                        <span>All Complaints</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="${pageContext.request.contextPath}/admin/localities"
+                       class="sidebar-nav-link ${activeNav == 'localities' ? 'active' : ''}"
+                       <c:if test="${activeNav == 'localities'}">aria-current="page"</c:if>>
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Localities</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user-chip">
+                <div class="sidebar-user-meta">
+                    <div class="sidebar-avatar"><i class="bi bi-person-badge"></i></div>
+                    <div>
+                        <div class="sidebar-user-name">Administrator</div>
+                        <div class="sidebar-user-role">District Monitor</div>
+                    </div>
+                </div>
+                <form method="post" action="${pageContext.request.contextPath}/api/auth/logout" class="m-0">
+                    <button type="submit" class="btn-sidebar-logout" title="Logout">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-topbar">
+            <div class="topbar-left">
+                <button type="button"
+                        class="mobile-menu-btn"
+                        popovertarget="primary-sidebar"
+                        popovertargetaction="toggle"
+                        aria-controls="primary-sidebar">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                    <span>Menu</span>
+                </button>
+                <div class="topbar-title-group">
+                    <div class="topbar-title"><c:out value="${pageTitle}"/></div>
+                    <c:if test="${not empty pageSubtitle}">
+                        <div class="topbar-subtitle"><c:out value="${pageSubtitle}"/></div>
+                    </c:if>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-pill"><i class="bi bi-building-check" aria-hidden="true"></i> Kakinada District</span>
+            </div>
+        </header>
+
+        <main id="main-content" class="workspace">

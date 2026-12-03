@@ -1,152 +1,104 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Complaints</title>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="${pageContext.request.contextPath}/resources/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="${pageContext.request.contextPath}/resources/css/bootstrap-icons.css" rel="stylesheet"/>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/global.css">
-</head>
-<body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-<div class="page-wrap">
-    <header class="app-header">
-        <div class="header-inner">
-            <div class="header-left"></div>
-            <div class="header-center">
-                <div class="brand-center">
-                    <div class="brand"><c:out value="${villageName}"/> Dashboard</div>
-                    <div class="subtitle">Child Welfare Monitoring System</div>
-                </div>
-                <ul class="nav-list">
-                    <li><a href="${pageContext.request.contextPath}/complaint"><i class="bi bi-plus-circle"></i> Submit Complaint</a></li>
-                    <li><a href="${pageContext.request.contextPath}/complaints/my" class="active"><i class="bi bi-list-ul"></i> My Complaints</a></li>
-                </ul>
-            </div>
-            <div class="header-right">
-                <form method="post" action="${pageContext.request.contextPath}/api/auth/logout" style="display:inline;">
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </header>
+<c:set var="pageTitle" value="My Complaints"/>
+<c:set var="pageSubtitle" value="${villageName} Dashboard"/>
+<c:set var="localityDisplay" value="${villageName}"/>
+<c:set var="activeNav" value="my-complaints"/>
+<%@ include file="fragments/user-shell-top.jspf" %>
 
-    <div id="main-content" class="page-content container mt-4 mb-5">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="section-title"><i class="bi bi-file-earmark-text"></i> My Complaints</h2>
-        </div>
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-header-title"><i class="bi bi-list-check text-primary"></i> My Complaints</h1>
+        <p class="page-header-sub">Track complaints submitted from <c:out value="${villageName}"/>.</p>
+    </div>
+    <div class="page-header-actions">
+        <a href="${pageContext.request.contextPath}/complaint" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> New Complaint
+        </a>
+    </div>
+</div>
 
-        <div class="card form-card">
-            <div class="card-body">
-                <c:choose>
-                    <c:when test="${empty complaints}">
-                        <div class="empty-state">
-                                <span class="empty-state-icon"><i class="bi bi-inbox"></i></span>
-                                <div class="empty-state-title">No complaints found</div>
-                                <div class="empty-state-text">You have not submitted any complaints yet.</div>
-                            </div>
-                    </c:when>
-                    <c:otherwise>
-                        <div class="table-responsive">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Type</th>
-                                        <th>Description</th>
-                                        <th>Submitted Date</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <c:forEach var="complaint" items="${complaints}">
-                                        <tr>
-                                            <td>${complaint.id}</td>
-                                            <td><c:out value="${complaint.type}"/></td>
-                                            <td>
-                                                <c:choose>
-                                                    <c:when test="${fn:length(complaint.content) > 100}">
-                                                        <c:out value="${fn:substring(complaint.content, 0, 100)}"/>...
-                                                    </c:when>
-                                                    <c:otherwise>
-                                                        <c:out value="${complaint.content}"/>
-                                                    </c:otherwise>
-                                                </c:choose>
-                                            </td>
-                                            <td><c:out value="${complaint.createdAt}"/></td>
-                                            <td>
-                                                <a href="${pageContext.request.contextPath}/complaints/${complaint.id}" class="btn btn-sm btn-primary">
-                                                    <i class="bi bi-eye"></i> View Details
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    </c:forEach>
-                                </tbody>
-                            </table>
-                        </div>
-                    </c:otherwise>
-                </c:choose>
-            </div>
+<section class="ui-window">
+    <div class="ui-window-header">
+        <div class="ui-window-title">
+            <span class="ui-window-icon"><i class="bi bi-table"></i></span>
+            <span>Submission History</span>
+            <span class="status-pill pill-neutral">${fn:length(complaints)} total</span>
         </div>
+        <c:if test="${not empty complaints}">
+            <div class="table-search-wrap">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input type="search" id="tableFilter" class="table-search-input" placeholder="Search complaints..." aria-label="Search complaints"/>
+            </div>
+        </c:if>
     </div>
 
-    <footer class="app-footer" style="background:var(--accent); color:rgba(255,255,255,0.85); padding:1.2rem 0; text-align:center; font-size:0.85rem;">
-    </footer>
-</div>
-    <script>
-        function showToast(message, type) {
-            type = type || 'info';
-            const container = document.getElementById('toastContainer');
-            if (!container) return;
+    <div class="ui-window-body p-0">
+        <c:choose>
+            <c:when test="${empty complaints}">
+                <div class="empty-state">
+                    <span class="empty-state-icon"><i class="bi bi-inbox"></i></span>
+                    <div class="empty-state-title">No complaints found</div>
+                    <div class="empty-state-text">You have not submitted any complaints yet.</div>
+                    <a href="${pageContext.request.contextPath}/complaint" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-circle"></i> Submit First Complaint
+                    </a>
+                </div>
+            </c:when>
+            <c:otherwise>
+                <div tabindex="0" role="region" aria-label="My complaints table" class="table-wrapper">
+                    <table class="data-table" id="myComplaintsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Submitted Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:forEach var="complaint" items="${complaints}">
+                                <tr>
+                                    <td><span class="status-pill pill-neutral">#${complaint.id}</span></td>
+                                    <td><span class="status-pill pill-primary fmt-enum"><c:out value="${complaint.type}"/></span></td>
+                                    <td>
+                                        <c:choose>
+                                            <c:when test="${fn:length(complaint.content) > 100}">
+                                                <c:out value="${fn:substring(complaint.content, 0, 100)}"/>...
+                                            </c:when>
+                                            <c:otherwise>
+                                                <c:out value="${complaint.content}"/>
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </td>
+                                    <td class="text-muted small fmt-date"><c:out value="${complaint.createdAt}"/></td>
+                                    <td>
+                                        <a href="${pageContext.request.contextPath}/complaints/${complaint.id}" class="btn btn-sm btn-secondary">
+                                            <i class="bi bi-eye"></i> View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </div>
+            </c:otherwise>
+        </c:choose>
+    </div>
+</section>
 
-            const iconMap = {
-                success: 'bi-check-circle-fill',
-                error: 'bi-exclamation-triangle-fill',
-                warning: 'bi-exclamation-circle-fill',
-                info: 'bi-info-circle-fill'
-            };
+<script>
+    const filterInput = document.getElementById('tableFilter');
+    if (filterInput) {
+        filterInput.addEventListener('input', function () {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('#myComplaintsTable tbody tr').forEach(function (row) {
+                row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+            });
+        });
+    }
+</script>
 
-            const toast = document.createElement('div');
-            toast.className = 'toast ' + type;
-            toast.innerHTML = '<i class="bi ' + iconMap[type] + '"></i>' +
-                '<div class="toast-content">' + message + '</div>' +
-                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
-
-            container.appendChild(toast);
-
-            setTimeout(function() {
-                toast.classList.add('hiding');
-                setTimeout(function() {
-                    if (toast.parentElement) {
-                        toast.remove();
-                    }
-                }, 300);
-            }, 4000);
-        }
-
-        function setLoading(buttonId, isLoading) {
-            const btn = document.getElementById(buttonId);
-            if (!btn) return;
-            if (isLoading) {
-                btn.classList.add('loading');
-                btn.disabled = true;
-            } else {
-                btn.classList.remove('loading');
-                btn.disabled = false;
-            }
-        }
-    </script>
-    <footer class="app-footer">
-        Child Welfare Monitoring System<br>
-        Government of Andhra Pradesh<br>
-        Version 1.0 &copy; 2026
-    </footer>
-    <div class="toast-container" id="toastContainer"></div>
-</body>
-</html>
+<%@ include file="fragments/shell-bottom.jspf" %>

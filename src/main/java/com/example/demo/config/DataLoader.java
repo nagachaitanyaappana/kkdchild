@@ -24,27 +24,27 @@ public class DataLoader {
                 return;
             }
 
-            Mandal seethanagram = mandalRepository.save(new Mandal("Seethanagram", "East Godavari"));
-            Mandal korukonda = mandalRepository.save(new Mandal("Korukonda", "East Godavari"));
-            Mandal gokavaram = mandalRepository.save(new Mandal("Gokavaram", "East Godavari"));
-            Mandal rajanagaram = mandalRepository.save(new Mandal("Rajanagaram", "East Godavari"));
-            Mandal rajRural = mandalRepository.save(new Mandal("Rajahmundry Rural", "East Godavari"));
-            Mandal rajUrban = mandalRepository.save(new Mandal("Rajahmundry Urban", "East Godavari"));
-            Mandal kadiam = mandalRepository.save(new Mandal("Kadiam", "East Godavari"));
-            Mandal rangampeta = mandalRepository.save(new Mandal("Rangampeta", "East Godavari"));
-            Mandal anaparthi = mandalRepository.save(new Mandal("Anaparthi", "East Godavari"));
-            Mandal biccavole = mandalRepository.save(new Mandal("Biccavole", "East Godavari"));
-            Mandal mandapeta = mandalRepository.save(new Mandal("Mandapeta", "East Godavari"));
-            Mandal rayavaram = mandalRepository.save(new Mandal("Rayavaram", "East Godavari"));
-            Mandal kapileswarapuram = mandalRepository.save(new Mandal("Kapileswarapuram", "East Godavari"));
-            Mandal kovvur = mandalRepository.save(new Mandal("Kovvur", "East Godavari"));
-            Mandal chagallu = mandalRepository.save(new Mandal("Chagallu", "East Godavari"));
-            Mandal tallapudi = mandalRepository.save(new Mandal("Tallapudi", "East Godavari"));
-            Mandal nidadavole = mandalRepository.save(new Mandal("Nidadavole", "East Godavari"));
-            Mandal undrajavaram = mandalRepository.save(new Mandal("Undrajavaram", "East Godavari"));
-            Mandal peravali = mandalRepository.save(new Mandal("Peravali", "East Godavari"));
-            Mandal devarapalle = mandalRepository.save(new Mandal("Devarapalle", "East Godavari"));
-            Mandal gopalapuram = mandalRepository.save(new Mandal("Gopalapuram", "East Godavari"));
+            Mandal seethanagram = mandalRepository.save(new Mandal("Seethanagram", "Kakinada"));
+            Mandal korukonda = mandalRepository.save(new Mandal("Korukonda", "Kakinada"));
+            Mandal gokavaram = mandalRepository.save(new Mandal("Gokavaram", "Kakinada"));
+            Mandal rajanagaram = mandalRepository.save(new Mandal("Rajanagaram", "Kakinada"));
+            Mandal rajRural = mandalRepository.save(new Mandal("Rajahmundry Rural", "Kakinada"));
+            Mandal rajUrban = mandalRepository.save(new Mandal("Rajahmundry Urban", "Kakinada"));
+            Mandal kadiam = mandalRepository.save(new Mandal("Kadiam", "Kakinada"));
+            Mandal rangampeta = mandalRepository.save(new Mandal("Rangampeta", "Kakinada"));
+            Mandal anaparthi = mandalRepository.save(new Mandal("Anaparthi", "Kakinada"));
+            Mandal biccavole = mandalRepository.save(new Mandal("Biccavole", "Kakinada"));
+            Mandal mandapeta = mandalRepository.save(new Mandal("Mandapeta", "Kakinada"));
+            Mandal rayavaram = mandalRepository.save(new Mandal("Rayavaram", "Kakinada"));
+            Mandal kapileswarapuram = mandalRepository.save(new Mandal("Kapileswarapuram", "Kakinada"));
+            Mandal kovvur = mandalRepository.save(new Mandal("Kovvur", "Kakinada"));
+            Mandal chagallu = mandalRepository.save(new Mandal("Chagallu", "Kakinada"));
+            Mandal tallapudi = mandalRepository.save(new Mandal("Tallapudi", "Kakinada"));
+            Mandal nidadavole = mandalRepository.save(new Mandal("Nidadavole", "Kakinada"));
+            Mandal undrajavaram = mandalRepository.save(new Mandal("Undrajavaram", "Kakinada"));
+            Mandal peravali = mandalRepository.save(new Mandal("Peravali", "Kakinada"));
+            Mandal devarapalle = mandalRepository.save(new Mandal("Devarapalle", "Kakinada"));
+            Mandal gopalapuram = mandalRepository.save(new Mandal("Gopalapuram", "Kakinada"));
 
             saveVillages(villageRepository, seethanagram, new String[]{
                     "Bobbillanka", "Chinakondepudi", "Hundeswarapuram", "Jalimudi", "Katavaram",
@@ -207,7 +207,7 @@ public class DataLoader {
 
     private void saveVillages(VillageRepository villageRepository, Mandal mandal, String[] names) {
         for (String name : names) {
-            villageRepository.save(new Village(name, "East Godavari", mandal));
+            villageRepository.save(new Village(name, "Kakinada", mandal));
         }
     }
 }

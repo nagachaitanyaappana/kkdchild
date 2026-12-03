@@ -1,87 +1,110 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <title>Sign In - Child Welfare Monitoring System</title>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/main.css">
     <link href="${pageContext.request.contextPath}/resources/css/bootstrap-icons.css" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/resources/css/main.css">
 </head>
 <body>
 
-<div class="limiter">
-    <div class="container-login100">
-        <div class="wrap-login100">
-            <form class="login100-form" id="loginForm">
-                <span class="login100-form-title">
-                    Child Welfare Monitoring System
+<main class="auth-viewport">
+    <section class="auth-window" aria-label="Sign in">
+        <div class="auth-brand-pane">
+            <div>
+                <span class="auth-brand-badge">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    Government of Andhra Pradesh
                 </span>
+                <h1 class="auth-brand-heading">Child Welfare Monitoring System</h1>
+                <p class="auth-brand-copy">
+                    Unified district reporting workspace for tracking child protection cases, field evidence, and administrative locality coverage.
+                </p>
+            </div>
 
-                <c:if test="${param.logoutSuccess == 'true'}">
-                    <div class="login-success-box show" style="margin-bottom: 1rem;">
-                        <i class="bi bi-check-circle-fill"></i> Logged out successfully
-                    </div>
-                </c:if>
-
-                <div id="errorBox" class="login-error-box" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill"></i>
-                    <span id="errorText"></span>
-                </div>
-
-                <div class="wrap-input100">
-                    <input class="effect-19 input100" id="username" type="text" placeholder="" autocomplete="off" required autofocus>
-                    <label for="username">Username</label>
-                    <span class="focus-border">
-                        <i></i>
-                    </span>
-                </div>
-
-                <div class="wrap-input100">
-                    <input class="effect-19 input100" id="password" type="password" placeholder="" autocomplete="off" required>
-                    <label for="password">Password</label>
-                    <span class="focus-border">
-                        <i></i>
-                    </span>
-                </div>
-
-                <div class="show-pass txt1">
-                    <input type="checkbox" id="show-pass" onclick="myFunction()"> Show Password
-                </div>
-
-                <div class="container-login100-form-btn m-t-20">
-                    <button type="submit" class="login100-form-btn">Sign in</button>
-                </div>
-
-                <div class="text-center p-t-25 p-b-5">
-                    <span class="txt1">Forgot</span>
-                    <a href="${pageContext.request.contextPath}/forgot-password" class="txt2 hov1">Username / Password</a><span class="txt1">?</span>
-                </div>
-            </form>
+            <ul class="auth-feature-list">
+                <li class="auth-feature-item">
+                    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    <span>Mandals, Municipalities, Corporations &amp; Wards</span>
+                </li>
+                <li class="auth-feature-item">
+                    <i class="bi bi-camera-fill" aria-hidden="true"></i>
+                    <span>Verified Field Reporting &amp; Photo Evidence</span>
+                </li>
+                <li class="auth-feature-item">
+                    <i class="bi bi-file-earmark-spreadsheet-fill" aria-hidden="true"></i>
+                    <span>Live Analytics with Excel &amp; PDF Exports</span>
+                </li>
+            </ul>
         </div>
-    </div>
-</div>
 
-<script src="${pageContext.request.contextPath}/resources/js/jquery.min.js"></script>
+        <div class="auth-form-pane">
+            <div class="auth-form-header">
+                <h2 class="auth-form-title">Welcome back</h2>
+                <p class="auth-form-sub">Sign in with your district or locality credentials.</p>
+            </div>
+
+            <c:if test="${param.logoutSuccess == 'true'}">
+                <div class="login-success-box show" role="status">
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                    <span>Logged out successfully</span>
+                </div>
+            </c:if>
+
+            <div id="errorBox" class="login-error-box" role="alert">
+                <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                <span id="errorText"></span>
+            </div>
+
+            <form id="loginForm">
+                <div class="auth-field">
+                    <label for="username">Username</label>
+                    <input class="auth-input" id="username" type="text" placeholder="Enter your username" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+                    <div class="auth-input-wrap">
+                        <input class="auth-input has-toggle" id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="auth-eye-btn" onclick="myFunction()" aria-label="Toggle password visibility">
+                            <i id="passEyeIcon" class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-check-row" style="justify-content: flex-end;">
+                    <a href="${pageContext.request.contextPath}/forgot-password" class="auth-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="auth-footer-note">
+                Kakinada District Child Protection Portal &middot; v1.0
+            </div>
+        </div>
+    </section>
+</main>
+
 <script>
-    $(window).ready(function(){
-        $(".wrap-input100 .input100").focusout(function() {
-            if($(this).val() != "") {
-                $(this).addClass("has-content");
-            }
-            else {
-                $(this).removeClass("has-content");
-            }
-        })
-    });
-
     function myFunction() {
         var x = document.getElementById("password");
+        var cb = document.getElementById("show-pass");
+        var icon = document.getElementById("passEyeIcon");
         if (x.type === "password") {
             x.type = "text";
+            if (cb) cb.checked = true;
+            if (icon) icon.className = "bi bi-eye-slash";
         } else {
             x.type = "password";
+            if (cb) cb.checked = false;
+            if (icon) icon.className = "bi bi-eye";
         }
     }
 
@@ -108,7 +131,6 @@
                 } catch (e) {}
                 errorText.textContent = msg || "Invalid username or password";
                 errorBox.classList.add("show");
-                document.querySelector('.login100-form').classList.add('has-error');
                 return;
             }
             const data = await res.json();
@@ -124,7 +146,6 @@
         } catch (err) {
             errorText.textContent = "Login request failed";
             errorBox.classList.add("show");
-            document.querySelector('.login100-form').classList.add('has-error');
         }
     });
 
@@ -152,6 +173,5 @@
         }
     })();
 </script>
-    <div class="toast-container" id="toastContainer"></div>
 </body>
 </html>
